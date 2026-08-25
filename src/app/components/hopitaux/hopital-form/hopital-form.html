@@ -1,0 +1,42 @@
+<div class="max-w-xl mx-auto p-6">
+  <h2 class="text-xl font-semibold mb-4">Enregistrer un hôpital</h2>
+
+  @if (messageConfirmation) {
+  <div class="bg-green-100 text-green-800 p-3 rounded mb-4">{{ messageConfirmation }}</div>
+  }
+  @if (messageErreur) {
+  <div class="bg-red-100 text-red-800 p-3 rounded mb-4">{{ messageErreur }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Nom de l'hôpital</label>
+      <input type="text" formControlName="nom" class="w-full border rounded p-2">
+      @if (champInvalide('nom')) {
+      <p class="text-red-600 text-sm mt-1">Le nom doit contenir entre 2 et 100 caractères.</p>
+      }
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Localisation</label>
+      <input type="text" formControlName="localisation" class="w-full border rounded p-2">
+      @if (champInvalide('localisation')) {
+      <p class="text-red-600 text-sm mt-1">La localisation doit contenir entre 2 et 100 caractères.</p>
+      }
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Capacité</label>
+      <input type="number" formControlName="capacite" class="w-full border rounded p-2">
+      @if (champInvalide('capacite')) {
+      <p class="text-red-600 text-sm mt-1">La capacité doit être comprise entre 1 et 500.</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="form.invalid"
+            class="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-40">
+      Enregistrer
+    </button>
+  </form>
+</div>

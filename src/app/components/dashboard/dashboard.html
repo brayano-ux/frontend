@@ -1,0 +1,16 @@
+<div class="max-w-3xl mx-auto p-6 grid gap-4 sm:grid-cols-3">
+  @if (stats) {
+  <div class="border rounded p-4 text-center">
+    <p class="text-3xl font-bold">{{ stats.nombrePatients }}</p>
+    <p class="text-sm text-gray-600">Patients enregistrés</p>
+  </div>
+  <div class="border rounded p-4 text-center">
+    <p class="text-3xl font-bold">{{ stats.nombreHopitaux }}</p>
+    <p class="text-sm text-gray-600">Hôpitaux enregistrés</p>
+  </div>
+  <div class="border rounded p-4 text-center">
+    <p class="text-3xl font-bold">{{ stats.nombreRendezVous }}</p>
+    <p class="text-sm text-gray-600">Rendez-vous (tous statuts)</p>
+  </div>
+  }
+</div>

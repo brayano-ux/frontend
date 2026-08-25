@@ -1,0 +1,10 @@
+<div class="max-w-4xl mx-auto p-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  @for (p of patients; track p.id) {
+  <div class="border rounded p-4 shadow-sm">
+    <p class="font-semibold">{{ p.nom }} {{ p.prenom }}</p>
+    <p class="text-sm text-gray-600">{{ p.localisation }}</p>
+  </div>
+  } @empty {
+  <p class="text-gray-500 col-span-full">Aucun patient enregistré pour le moment.</p>
+  }
+</div>

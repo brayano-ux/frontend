@@ -1,0 +1,19 @@
+<div class="max-w-4xl mx-auto p-6 grid gap-4 sm:grid-cols-2">
+  @for (rdv of rendezVous; track rdv.id) {
+  <div class="border rounded p-4 shadow-sm">
+    <p><strong>{{ rdv.patientNomComplet }}</strong> → {{ rdv.hopitalNom }}</p>
+    <p class="text-sm text-gray-600">{{ rdv.date }} à {{ rdv.heure }}</p>
+    <span class="inline-block mt-1 px-2 py-0.5 rounded text-xs"
+          [class.bg-green-100]="rdv.statut === 'CONFIRME'"
+          [class.text-green-800]="rdv.statut === 'CONFIRME'"
+          [class.bg-gray-200]="rdv.statut === 'ANNULE'">
+        {{ rdv.statut }}
+      </span>
+    @if (rdv.statut === 'CONFIRME') {
+    <div class="mt-2">
+      <button (click)="annuler(rdv.id)" class="text-red-600 text-sm underline">Annuler</button>
+    </div>
+    }
+  </div>
+  }
+</div>

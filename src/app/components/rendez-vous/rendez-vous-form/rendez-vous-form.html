@@ -1,0 +1,64 @@
+<div class="max-w-xl mx-auto p-6">
+  <h2 class="text-xl font-semibold mb-4">Prendre un rendez-vous</h2>
+
+  @if (messageConfirmation) {
+  <div class="bg-green-100 text-green-800 p-3 rounded mb-4">{{ messageConfirmation }}</div>
+  }
+  @if (messageErreur) {
+  <div class="bg-red-100 text-red-800 p-3 rounded mb-4">{{ messageErreur }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Patient</label>
+      <select formControlName="patientId" class="w-full border rounded p-2">
+        <option [ngValue]="null">-- Choisir un patient --</option>
+        @for (p of patients; track p.id) {
+        <option [ngValue]="p.id">{{ p.nom }} {{ p.prenom }} ({{ p.localisation }})</option>
+        }
+      </select>
+      @if (champInvalide('patientId')) {
+      <p class="text-red-600 text-sm mt-1">Le patient est obligatoire.</p>
+      }
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Hôpital</label>
+      <select formControlName="hopitalId" class="w-full border rounded p-2"
+              [disabled]="hopitauxDisponibles.length === 0">
+        <option [ngValue]="null">-- Choisir un hôpital --</option>
+        @for (h of hopitauxDisponibles; track h.id) {
+        <option [ngValue]="h.id">{{ h.nom }} ({{ h.localisation }})</option>
+        }
+      </select>
+      @if (form.get('patientId')?.value && hopitauxDisponibles.length === 0) {
+      <p class="text-orange-600 text-sm mt-1">Aucun hôpital disponible pour l'instant.</p>
+      }
+      @if (champInvalide('hopitalId')) {
+      <p class="text-red-600 text-sm mt-1">L'hôpital est obligatoire.</p>
+      }
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Date</label>
+      <input type="date" formControlName="date" class="w-full border rounded p-2">
+      @if (champInvalide('date')) {
+      <p class="text-red-600 text-sm mt-1">La date est obligatoire.</p>
+      }
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Heure</label>
+      <input type="time" formControlName="heure" class="w-full border rounded p-2">
+      @if (champInvalide('heure')) {
+      <p class="text-red-600 text-sm mt-1">L'heure est obligatoire.</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="form.invalid"
+            class="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-40">
+      Confirmer le rendez-vous
+    </button>
+  </form>
+</div>
